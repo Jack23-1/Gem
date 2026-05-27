@@ -41,7 +41,11 @@ const globalStyle = `
   @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap');
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: ${font}; background: ${COLORS.offWhite}; color: ${COLORS.dark}; }
+  html { scroll-behavior: smooth; }
+  body { font-family: ${font}; min-height: 100vh; background: linear-gradient(180deg, #fff8fb 0%, #ffffff 38%, #fff1f7 100%); color: ${COLORS.dark}; }
+  html, body, #root { min-height: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font-family: inherit; }
 
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: ${COLORS.grayLight}; }
@@ -405,6 +409,21 @@ const Header = () => {
               </span>
             ))}
           </nav>
+          <Button
+            type="primary"
+            style={{
+              background: COLORS.primary,
+              border: "none",
+              borderRadius: 999,
+              padding: "0 22px",
+              height: 40,
+              fontFamily: font,
+              fontWeight: 700,
+              boxShadow: "0 12px 30px rgba(233,30,99,0.18)",
+            }}
+          >
+            Connexion
+          </Button>
 
           {/* Illustration zone / CTA */}
           <div
@@ -507,10 +526,13 @@ const Header = () => {
 const Hero = () => (
   <section
     style={{
-      background: `linear-gradient(135deg, #FFF0F5 0%, #FFFFFF 50%, #FFF0F5 100%)`,
-      padding: "80px 24px 60px",
+      background: `linear-gradient(135deg, #fff7fb 0%, #ffffff 40%, #fff0f5 100%)`,
+      padding: "88px 24px 68px",
       position: "relative",
       overflow: "hidden",
+      borderRadius: 36,
+      boxShadow: `0 28px 80px rgba(233,30,99,0.08)`,
+      margin: "32px 0",
     }}
   >
     {/* Background decorations */}
@@ -725,11 +747,11 @@ const Hero = () => (
       <div className="fade-up-d2" style={{ position: "relative" }}>
         <div
           style={{
-            borderRadius: 28,
-            background: `linear-gradient(135deg, ${COLORS.primaryGhost}, rgba(255,96,144,0.06))`,
+            borderRadius: 34,
+            background: `linear-gradient(135deg, ${COLORS.primaryGhost}, rgba(255,96,144,0.08))`,
             border: `1px solid ${COLORS.primaryLight}40`,
-            padding: 32,
-            minHeight: 380,
+            padding: 36,
+            minHeight: 420,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -737,7 +759,7 @@ const Hero = () => (
             animation: "float 5s ease-in-out infinite",
             position: "relative",
             overflow: "hidden",
-            boxShadow: `0 24px 64px rgba(233,30,99,0.1)`,
+            boxShadow: `0 30px 80px rgba(233,30,99,0.14)`,
           }}
         >
           {/* Decorative rings inside card */}
@@ -941,7 +963,7 @@ const FeaturesSection = () => (
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
           gap: 24,
         }}
         className="features-grid"
@@ -951,12 +973,13 @@ const FeaturesSection = () => (
             key={i}
             className={`feature-card fade-up-d${Math.min(i, 4)}`}
             style={{
-              borderRadius: 20,
+              borderRadius: 26,
               border: `1px solid ${COLORS.grayMid}`,
-              boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+              boxShadow: "0 24px 65px rgba(0,0,0,0.08)",
               overflow: "hidden",
+              background: COLORS.white,
             }}
-            bodyStyle={{ padding: "28px 24px" }}
+            bodyStyle={{ padding: "30px 28px" }}
           >
             <div
               style={{
@@ -1030,10 +1053,13 @@ const CTABanner = () => (
   <section
     style={{
       padding: "72px 24px",
-      background: `linear-gradient(135deg, ${COLORS.primaryDark}, ${COLORS.primary}, ${COLORS.accent})`,
+      background: `radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 32%), linear-gradient(135deg, ${COLORS.primaryDark}, ${COLORS.primary}, ${COLORS.accent})`,
       position: "relative",
       overflow: "hidden",
       textAlign: "center",
+      borderRadius: 32,
+      boxShadow: `0 28px 90px rgba(102,16,52,0.18)`,
+      margin: "40px 0",
     }}
   >
     <div style={{ position: "absolute", top: -60, left: -60, opacity: 0.1 }}>
